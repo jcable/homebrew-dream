@@ -3,14 +3,16 @@ class Faad2Drm < Formula
   homepage "https://github.com/Drm-tools/faad2_drm"
   url "https://github.com/Drm-tools/faad2_drm/archive/refs/tags/FAAD2_2_7_1.tar.gz"
   sha256 "ef2ec5f23a2d19a74b4460cf835be5012b0f31a0644b55c719f10f0e2f6e83fb"
-
+  
+  depends_on "cmake" => :build
+  
   def install
-    system "cmake -B build -DCMAKE_BUILD_TYPE=Release"
-    system "cmake --build build"
-    system "cmake --install build"
+    system "cmake", "-B", "build", "-DCMAKE_BUILD_TYPE=Release"
+    system "cmake", "--build", "build"
+    system "cmake", "--install", "build"
   end
 
   test do
-    assert_predicate lib/"libfaad2_drm.a", :exist?
+    assert_predicate lib/"libfaad_drm.a", :exist?
   end
 end
